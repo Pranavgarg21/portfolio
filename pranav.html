@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Garg — Technical Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0a;
+  --bg-elevated: #111111;
+  --bg-card: #161616;
+  --text-primary: #f0ece4;
+  --text-secondary: #8a8578;
+  --text-muted: #5a5549;
+  --accent: #c8ff00;
+  --accent-dim: #c8ff0020;
+  --accent-mid: #c8ff0050;
+  --border: #222;
+  --border-hover: #333;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(10,10,10,0.7);
+  border-bottom: 1px solid var(--border);
+  transition: transform 0.3s ease;
+}
+
+nav .logo {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+nav .logo span { color: var(--accent); }
+
+nav .nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+nav .nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  position: relative;
+}
+
+nav .nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+nav .nav-links a:hover { color: var(--accent); }
+nav .nav-links a:hover::after { width: 100%; }
+
+.nav-contact {
+  font-size: 0.78rem;
+  font-family: var(--mono);
+  color: var(--text-muted);
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-contact:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 5vw 4rem;
+  position: relative;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 20%, transparent 80%);
+  opacity: 0.4;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 20%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 1100px; }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 550px;
+  line-height: 1.7;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.hero-stat h3 {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.hero-stat h3 span { color: var(--accent); font-size: 1.5rem; }
+
+.hero-stat p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.3rem;
+}
+
+/* ── SECTIONS ── */
+section {
+  padding: 6rem 5vw;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.section-number {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── PROJECT CARDS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.project-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+}
+
+.project-card:hover::before { opacity: 1; }
+
+.project-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.project-type {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--accent-dim);
+  padding: 0.3rem 0.7rem;
+  border-radius: 100px;
+}
+
+.project-year {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.project-card h3 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.project-card p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-tech span {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.project-card:hover .project-tech span {
+  border-color: var(--border-hover);
+  color: var(--text-secondary);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.project-link .arrow {
+  transition: transform 0.2s;
+}
+
+.project-card:hover .project-link .arrow {
+  transform: translateX(4px);
+}
+
+/* ── EXPERIENCE TIMELINE ── */
+.timeline {
+  position: relative;
+  max-width: 900px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--border) 30%, var(--border) 70%, transparent);
+}
+
+.timeline-item {
+  padding-left: 3rem;
+  padding-bottom: 3rem;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -4px; top: 6px;
+  width: 9px; height: 9px;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.timeline-item:hover::before {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-mid);
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-date {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.timeline-role {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.timeline-item h3 {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+
+.timeline-item p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  max-width: 600px;
+}
+
+/* ── SKILLS ── */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: border-color 0.3s;
+}
+
+.skill-group:hover { border-color: var(--border-hover); }
+
+.skill-group h3 {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 1.25rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-tags span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.9rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.25s;
+}
+
+.skill-tags span:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* ── RESEARCH ── */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.research-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.research-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.research-lab {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.research-card h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+
+.research-card p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* ── AWARDS ── */
+.awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 800px;
+}
+
+.award-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.25s;
+}
+
+.award-item:hover { padding-left: 0.75rem; }
+
+.award-year {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  min-width: 50px;
+}
+
+.award-name {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  flex: 1;
+}
+
+.award-detail {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  max-width: 300px;
+  text-align: right;
+}
+
+/* ── EDUCATION ── */
+.education-block {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.edu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.edu-card h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+
+.edu-card .degree {
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.edu-card p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.edu-card .edu-year {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+
+/* ── CONTACT ── */
+.contact-section {
+  text-align: center;
+  padding: 8rem 5vw;
+}
+
+.contact-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.contact-section h2 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.contact-section p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.contact-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.contact-btn.primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.contact-btn.primary:hover {
+  background: #d9ff33;
+  box-shadow: 0 0 30px var(--accent-mid);
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 5vw;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--mono);
+}
+
+/* ── ANIMATIONS ── */
+
+/* ── CLIENT WORK ── */
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.client-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.client-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+}
+
+.client-preview {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.client-preview .browser-dots {
+  position: absolute;
+  top: 12px; left: 14px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.client-preview .browser-dots span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.4;
+}
+
+.client-preview .browser-dots span:first-child { background: #ff5f57; opacity: 0.7; }
+.client-preview .browser-dots span:nth-child(2) { background: #febc2e; opacity: 0.7; }
+.client-preview .browser-dots span:nth-child(3) { background: #28c840; opacity: 0.7; }
+
+.client-preview .browser-bar {
+  position: absolute;
+  top: 8px; left: 50%; transform: translateX(-50%);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 16px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.client-preview .site-mockup {
+  position: absolute;
+  top: 34px; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  gap: 0.5rem;
+}
+
+.site-mockup .mock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-mockup .mock-logo {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.site-mockup .mock-nav {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.site-mockup .mock-nav span {
+  width: 30px; height: 3px;
+  background: var(--text-muted);
+  border-radius: 2px;
+  opacity: 0.4;
+}
+
+.site-mockup .mock-hero-text {
+  margin-top: 0.75rem;
+}
+
+.site-mockup .mock-hero-text .mock-line {
+  height: 8px;
+  background: var(--text-muted);
+  border-radius: 4px;
+  margin-bottom: 6px;
+  opacity: 0.2;
+}
+
+.site-mockup .mock-hero-text .mock-line:first-child { width: 80%; opacity: 0.35; height: 12px; }
+.site-mockup .mock-hero-text .mock-line:nth-child(2) { width: 55%; }
+.site-mockup .mock-hero-text .mock-line:nth-child(3) { width: 65%; }
+
+.site-mockup .mock-btn {
+  margin-top: 0.5rem;
+  width: 80px; height: 22px;
+  border-radius: 4px;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.site-mockup .mock-cards {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.site-mockup .mock-cards span {
+  flex: 1;
+  height: 40px;
+  border-radius: 6px;
+  background: var(--border);
+  opacity: 0.5;
+}
+
+.client-card-body {
+  padding: 1.5rem 2rem 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.client-card-body .client-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.client-card-body h3 {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+
+.client-card-body p {
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.client-card-body .project-tech {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+}
+
+.client-card-body .project-link {
+  margin-top: 1rem;
+}
+
+.client-card:hover .project-link .arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .client-grid { grid-template-columns: 1fr; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  nav .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .hero-stats { flex-wrap: wrap; gap: 2rem; }
+  section { padding: 4rem 1.5rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .award-item { flex-direction: column; gap: 0.5rem; }
+  .award-detail { text-align: left; max-width: none; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">PG<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#client-work">Client Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+  <a href="mailto:gargpranav2023@gmail.com" class="nav-contact">Get in touch ↗</a>
+  <a href="https://github.com/pranavgarg21" target="_blank" class="nav-contact" style="margin-left:-0.5rem;">GitHub ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Based in Singapore</div>
+    <h1>Pranav Garg<br><em>Multidisciplinary</em><br>Innovator</h1>
+    <p class="hero-description">
+      Engineering student, robotics researcher, and serial entrepreneur building at the intersection of hardware, AI, and biotech. Currently co-founding ventures in regulatory compliance and microfluidic diagnostics.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <h3>6<span>+</span></h3>
+        <p>Ventures Founded</p>
+      </div>
+      <div class="hero-stat">
+        <h3>500K<span>SGD</span></h3>
+        <p>Research Grants</p>
+      </div>
+      <div class="hero-stat">
+        <h3>2<span>x</span></h3>
+        <p>Intl. Robotics Finalist</p>
+      </div>
+      <div class="hero-stat">
+        <h3>10<span>+</span></h3>
+        <p>Technical Skills</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Ventures & Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-type">Co-Founder</span>
+        <span class="project-year">2025 – Present</span>
+      </div>
+      <h3>RoboCred</h3>
+      <p>A structured compliance engine for robotics that transforms engineering data into audit-ready regulatory documentation. AI-powered automation of standard identification (IEC, ISO, EN), clause-to-requirement mapping, and gap analysis.</p>
+      <div class="project-tech">
+        <span>AI/ML</span>
+        <span>NLP</span>
+        <span>Regulatory Tech</span>
+        <span>Python</span>
+        <span>Flask</span>
+      </div>
+      <a href="https://www.robocred.co" class="project-link" target="_blank">Visit RoboCred <span class="arrow">→</span></a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-type">Co-Founder</span>
+        <span class="project-year">2024 – Present</span>
+      </div>
+      <h3>CellToMix</h3>
+      <p>Microfluidic bio-filter engineered for rapid, low-cost cellular separation and diagnostic applications. Secured SGD 500,000 research grant and preparing for a seed round of up to SGD 2M to scale manufacturing.</p>
+      <div class="project-tech">
+        <span>Microfluidics</span>
+        <span>Biotech</span>
+        <span>CAD</span>
+        <span>MATLAB</span>
+        <span>R&D</span>
+      </div>
+      <a href="https://www.cell2mix.com/" class="project-link" target="_blank">Visit CellToMix <span class="arrow">→</span></a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-type">Team Lead</span>
+        <span class="project-year">2025</span>
+      </div>
+      <h3>Autonomous Underwater Vehicle</h3>
+      <p>Led a 10-member multidisciplinary team designing an AUV for international competitions. Achieved Finalist at SAUVC 2025 and Semi-Finalist at RoboSub 2025 (Irvine, CA) among global university teams.</p>
+      <div class="project-tech">
+        <span>ROS 2</span>
+        <span>Python</span>
+        <span>C++</span>
+        <span>SolidWorks</span>
+        <span>Control Systems</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-type">Founder</span>
+        <span class="project-year">2024 – Present</span>
+      </div>
+      <h3>Lumeitup</h3>
+      <p>Digital consultancy leading a team of 15 and serving 5+ active clients across Singapore and India on marketing strategy, software development, and business growth. Building AI-integrated digital tools and creative campaigns.</p>
+      <div class="project-tech">
+        <span>React</span>
+        <span>Python</span>
+        <span>AI Integration</span>
+        <span>Strategy</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-type">Founder</span>
+        <span class="project-year">2025 – Present</span>
+      </div>
+      <h3>The OGs</h3>
+      <p>Premium streetwear label known for limited-edition graphic drops and viral marketing campaigns. Managing end-to-end operations from product design and manufacturing to influencer marketing.</p>
+      <div class="project-tech">
+        <span>Product Design</span>
+        <span>E-Commerce</span>
+        <span>Marketing</span>
+        <span>Branding</span>
+      </div>
+      <a href="https://www.theogs.shop/" class="project-link" target="_blank">Visit The OGs <span class="arrow">→</span></a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-type">UROP Researcher</span>
+        <span class="project-year">2025 – Present</span>
+      </div>
+      <h3>ALITA — Prosthetic Sports Tech</h3>
+      <p>Developing custom prosthetic and rehabilitation devices for competitive sports. Engaged in biomechanical analysis, materials engineering, and user-centered design to enhance accessibility in sports technology.</p>
+      <div class="project-tech">
+        <span>Biomechanics</span>
+        <span>Fusion 360</span>
+        <span>Materials Eng.</span>
+        <span>Arduino</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLIENT WORK -->
+<section id="client-work">
+  <div class="section-header fade-in">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Client Work</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="client-grid">
+
+    <!-- Om Hospital -->
+    <a href="https://om-hospital.app" target="_blank" class="client-card fade-in">
+      <div class="client-preview">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-bar">om-hospital.app</div>
+        <div class="site-mockup">
+          <div class="mock-header">
+            <span class="mock-logo">Om Hospital</span>
+            <div class="mock-nav"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mock-hero-text">
+            <div class="mock-line"></div>
+            <div class="mock-line"></div>
+            <div class="mock-line"></div>
+          </div>
+          <div class="mock-btn"></div>
+          <div class="mock-cards"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="client-card-body">
+        <span class="client-label">Healthcare Platform</span>
+        <h3>Om Hospital</h3>
+        <p>Full-stack healthcare appointment booking platform with real-time slot availability, Razorpay payment integration, and booking management. Serving 10,000+ patients with seamless online consultations.</p>
+        <div class="project-tech">
+          <span>React</span>
+          <span>Razorpay API</span>
+          <span>Full-Stack</span>
+          <span>Booking System</span>
+        </div>
+        <span class="project-link">Visit Live Site <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <!-- Shri Radha Metals -->
+    <a href="https://shriradhametals.com" target="_blank" class="client-card fade-in">
+      <div class="client-preview">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-bar">shriradhametals.com</div>
+        <div class="site-mockup">
+          <div class="mock-header">
+            <span class="mock-logo">Shri Radha Metals</span>
+            <div class="mock-nav"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mock-hero-text">
+            <div class="mock-line"></div>
+            <div class="mock-line"></div>
+            <div class="mock-line"></div>
+          </div>
+          <div class="mock-btn"></div>
+          <div class="mock-cards"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="client-card-body">
+        <span class="client-label">Business Website</span>
+        <h3>Shri Radha Metals</h3>
+        <p>Business website for a Jaipur-based aluminium powder coating company. Showcases services, partner ecosystem, project portfolio, and the full coating workflow from consultation to delivery.</p>
+        <div class="project-tech">
+          <span>Web Design</span>
+          <span>Wix</span>
+          <span>SEO</span>
+          <span>Branding</span>
+        </div>
+        <span class="project-link">Visit Live Site <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <!-- EV Payroll System -->
+    <div class="client-card fade-in">
+      <div class="client-preview">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-bar">internal — payroll dashboard</div>
+        <div class="site-mockup" style="background: linear-gradient(135deg, var(--bg) 0%, #0d1117 100%);">
+          <div class="mock-header">
+            <span class="mock-logo" style="font-size:0.75rem;">⚡ EV Payroll</span>
+            <div class="mock-nav"><span></span><span></span></div>
+          </div>
+          <div class="mock-hero-text">
+            <div class="mock-line" style="width:40%; background: var(--accent); opacity:0.3;"></div>
+            <div class="mock-line" style="width:90%; height:50px; border-radius:8px; background:var(--border); opacity:0.4;"></div>
+          </div>
+          <div class="mock-cards"><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="client-card-body">
+        <span class="client-label">Internal Tool — EV Company</span>
+        <h3>Payroll Management System</h3>
+        <p>Custom payroll management platform built for an electric vehicle company. Handles employee records, salary computation, attendance tracking, and automated payslip generation.</p>
+        <div class="project-tech">
+          <span>Python</span>
+          <span>Flask</span>
+          <span>Database</span>
+          <span>Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dry Fruits E-Commerce -->
+    <div class="client-card fade-in">
+      <div class="client-preview">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-bar">e-commerce — dry fruits brand</div>
+        <div class="site-mockup" style="background: linear-gradient(135deg, #1a1408 0%, var(--bg) 100%);">
+          <div class="mock-header">
+            <span class="mock-logo" style="font-size:0.75rem;">🥜 Premium Dry Fruits</span>
+            <div class="mock-nav"><span></span><span></span></div>
+          </div>
+          <div class="mock-hero-text">
+            <div class="mock-line" style="background: #d4a853; opacity: 0.35;"></div>
+            <div class="mock-line"></div>
+          </div>
+          <div class="mock-btn" style="background: #d4a853;"></div>
+          <div class="mock-cards"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="client-card-body">
+        <span class="client-label">E-Commerce + Marketing</span>
+        <h3>Dry Fruits Brand</h3>
+        <p>End-to-end e-commerce store with product catalog, cart, and checkout — paired with a digital marketing campaign strategy that drove brand visibility and customer acquisition.</p>
+        <div class="project-tech">
+          <span>E-Commerce</span>
+          <span>React</span>
+          <span>Marketing</span>
+          <span>SEO</span>
+          <span>Social Ads</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-meta">
+        <span class="timeline-role">Co-Founder</span>
+        <span class="timeline-date">2025 – Present</span>
+      </div>
+      <h3>RoboCred</h3>
+      <p>Driving product strategy, technical architecture, and go-to-market execution for an AI-powered robotics compliance platform.</p>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-meta">
+        <span class="timeline-role">Co-Founder</span>
+        <span class="timeline-date">2024 – Present</span>
+      </div>
+      <h3>CellToMix</h3>
+      <p>Leading a multidisciplinary team through R&D, prototyping, and regulatory pathway planning for a microfluidic bio-filter. Secured SGD 500K grant.</p>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-meta">
+        <span class="timeline-role">Intrapreneurship Intern</span>
+        <span class="timeline-date">Oct – Dec 2025</span>
+      </div>
+      <h3>Deep Robotics</h3>
+      <p>Gained firsthand exposure to industrial robotics operations, compliance challenges, and deployment workflows. Identified the gap that inspired RoboCred.</p>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-meta">
+        <span class="timeline-role">Founder</span>
+        <span class="timeline-date">2024 – Present</span>
+      </div>
+      <h3>Lumeitup</h3>
+      <p>Leading a team of 15 and serving clients across Singapore and India on marketing strategy, software development, and AI-integrated digital tools.</p>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-meta">
+        <span class="timeline-role">Business Developer</span>
+        <span class="timeline-date">2024 – 2025</span>
+      </div>
+      <h3>NexSwap</h3>
+      <p>Contributed to product strategy and partnerships for a smart networking device. Refined the business model and executed pilot launches across university and corporate events.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-header fade-in">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Research</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="research-grid">
+
+    <div class="research-card fade-in">
+      <div class="research-lab">DManD Lab — SUTD</div>
+      <h3>Vision-Language-Action Models for Robotic Manipulation</h3>
+      <p>Conducting research on VLA models and physical intelligence. Working with the LeRobot framework to study embodied AI, bridging perception, language understanding, and real-world robotic action.</p>
+    </div>
+
+    <div class="research-card fade-in">
+      <div class="research-lab">ALITA Initiative — UROP</div>
+      <h3>Prosthetic Devices for Competitive Sports</h3>
+      <p>Developing custom prosthetic and rehabilitation devices empowering individuals with limb differences to participate in competitive sports through biomechanical analysis and user-centered design.</p>
+    </div>
+
+    <div class="research-card fade-in">
+      <div class="research-lab">SHARP Honours Programme</div>
+      <h3>Quantum Physics & Nonlinear Dynamics</h3>
+      <p>Completed certification in Quantum Physics and Nonlinear Dynamics. Gained advanced understanding of chaos theory and complex system modeling.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Technical Stack</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-container">
+
+    <div class="skill-group fade-in">
+      <h3>Languages & Frameworks</h3>
+      <div class="skill-tags">
+        <span>Python</span>
+        <span>C++</span>
+        <span>MATLAB</span>
+        <span>React</span>
+        <span>Flask</span>
+        <span>TensorFlow</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <h3>Robotics & Hardware</h3>
+      <div class="skill-tags">
+        <span>ROS 2</span>
+        <span>Arduino</span>
+        <span>Raspberry Pi</span>
+        <span>Control Systems</span>
+        <span>Sensor Integration</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <h3>Design & Engineering</h3>
+      <div class="skill-tags">
+        <span>SolidWorks</span>
+        <span>Fusion 360</span>
+        <span>Product Design</span>
+        <span>Prototyping</span>
+        <span>CAD/CAM</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <h3>Data & Tools</h3>
+      <div class="skill-tags">
+        <span>Power BI</span>
+        <span>Git</span>
+        <span>Linux</span>
+        <span>Data Analysis</span>
+        <span>IoT Systems</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <h3>Domains</h3>
+      <div class="skill-tags">
+        <span>Robotics</span>
+        <span>Biotech</span>
+        <span>Regulatory Compliance</span>
+        <span>Microfluidics</span>
+        <span>Physical Intelligence</span>
+        <span>Sustainability</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <h3>Business & Leadership</h3>
+      <div class="skill-tags">
+        <span>Product Strategy</span>
+        <span>Business Development</span>
+        <span>Go-to-Market</span>
+        <span>Cross-functional Teams</span>
+        <span>Fundraising</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-header fade-in">
+    <span class="section-number">06</span>
+    <h2 class="section-title">Honors & Awards</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="awards-list">
+    <div class="award-item fade-in">
+      <span class="award-year">2025</span>
+      <span class="award-name">SAUVC 2025 Finalist & RoboSub 2025 Semi-Finalist</span>
+      <span class="award-detail">International AUV competitions</span>
+    </div>
+    <div class="award-item fade-in">
+      <span class="award-year">2025</span>
+      <span class="award-name">TIDE Innovation Scholar</span>
+      <span class="award-detail">SGD 4,000 merit scholarship — Alibaba, Deep Robotics</span>
+    </div>
+    <div class="award-item fade-in">
+      <span class="award-year">2025</span>
+      <span class="award-name">Sustainability Award — DTI</span>
+      <span class="award-detail">SGD 6,000 — IoT system via Baby Shark Fund</span>
+    </div>
+    <div class="award-item fade-in">
+      <span class="award-year">2024</span>
+      <span class="award-name">SHARP Honours Certification</span>
+      <span class="award-detail">Quantum Physics & Nonlinear Dynamics</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-in">
+    <span class="section-number">07</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="education-block">
+    <div class="edu-card fade-in">
+      <h3>Singapore University of Technology & Design</h3>
+      <div class="degree">B.Eng. — Engineering Product Development</div>
+      <p>Minor: Psychology & Business Management<br>Coursework: Entrepreneurship in Research Startups (Singapore-MIT Alliance)</p>
+      <div class="edu-year">Expected May 2028</div>
+    </div>
+    <div class="edu-card fade-in">
+      <h3>Delhi Public School, Rewari</h3>
+      <div class="degree">High School Diploma — CBSE</div>
+      <p>Physics, Chemistry, Mathematics, Biology, Computer Science</p>
+      <div class="edu-year">2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <h2 class="fade-in">Let's build<br><em>something</em> together</h2>
+  <p class="fade-in">Open to research collaborations, technical co-founding opportunities, and interesting conversations about robotics, biotech, and everything in between.</p>
+  <div class="contact-links fade-in">
+    <a href="mailto:gargpranav2023@gmail.com" class="contact-btn primary">Send an Email ↗</a>
+    <a href="https://www.linkedin.com/in/pranav-garg-1b5b43273/" target="_blank" class="contact-btn">LinkedIn ↗</a>
+    <a href="https://github.com/pranavgarg21" target="_blank" class="contact-btn">GitHub ↗</a>
+    <a href="tel:+6588052759" class="contact-btn">+65 8805 2759</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Pranav Garg</p>
+  <p>Designed with intention</p>
+</footer>
+
+<script>
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth nav hide on scroll
+let lastScroll = 0;
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  if (currentScroll > lastScroll && currentScroll > 200) {
+    nav.style.transform = 'translateY(-100%)';
+  } else {
+    nav.style.transform = 'translateY(0)';
+  }
+  lastScroll = currentScroll;
+});
+</script>
+
+</body>
+</html>
